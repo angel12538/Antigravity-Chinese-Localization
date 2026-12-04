@@ -83,7 +83,7 @@ assert.equal(draftImage.getAttribute('alt'), 'User uploaded media 3');
 assert.equal(codePreview.getAttribute('aria-label'), 'Open image preview');
 assert.equal(translateString('Open image preview'), 'Open image preview');
 assert.equal(translateString('Orchestrator'), 'Orchestrator');
-assert.equal(translateString('Orchestrator Settings'), 'Orchestrator 设置');
+assert.equal(translateString('Orchestrator Settings'), '编排器设置');
 assert.equal(translateString('Orchestrator Model'), '编排器模型');
 assert.equal(translateString('Gemini 4 Neon Extra High'), 'Gemini 4 Neon Extra High');
 

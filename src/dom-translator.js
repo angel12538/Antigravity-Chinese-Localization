@@ -2403,6 +2403,19 @@
       return replaceTrimmed(text, trimmed, fixed);
     }
 
+    // 模型菜单与输入框模式按钮的组合串「Orchestrator · <模型名> <思考档位>」。
+    // 这类串整体精确匹配不到词条，档位词不会被替换；此处只把角色名与档位词换成中文，模型名原样保留。
+    if (/^(?:Orchestrator|编排器)\s*(?:[·・|]\s*|\s+)(?=[A-Z0-9])/.test(trimmed)) {
+      let fixed = trimmed.replace(/^(?:Orchestrator|编排器)(\s*(?:[·・|]\s*|\s+))/, '编排器$1');
+      fixed = fixed
+        .replace(/\s+Extra\s+High$/i, ' 极高')
+        .replace(/\s+High$/i, ' 高')
+        .replace(/\s+Medium$/i, ' 中')
+        .replace(/\s+Low$/i, ' 低');
+      cacheSet(trimmed, fixed);
+      return replaceTrimmed(text, trimmed, fixed);
+    }
+
     if (/^Open image (\d+) of (\d+)$/i.test(trimmed)) {
       const fixed = trimmed.replace(/^Open image (\d+) of (\d+)$/i, '打开第 $1 张图片（共 $2 张）');
       cacheSet(trimmed, fixed);

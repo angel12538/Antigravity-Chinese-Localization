@@ -4397,14 +4397,14 @@ electron_1.contextBridge.exposeInMainWorld('wizardAPI', wizardAPI);
     "Describe your changes": "描述您的更改",
     "Describe your changes, or leave empty to auto-generate": "描述您的更改，或留空以自动生成",
     "Sync JJ worktrees to head": "将 JJ 工作树同步到 Head",
-    "Orchestrator Settings": "Orchestrator 设置",
-    "Choose the models Orchestrator uses. A larger, smarter orchestrator model with a faster, cheaper executor gives high quality for fewer tokens.": "选择 Orchestrator 使用的模型。以更强、更聪明的 Orchestrator 模型搭配更快、更实惠的执行器模型，可在消耗更少 Token 的同时获得高质量输出。",
+    "Orchestrator Settings": "编排器设置",
+    "Choose the models Orchestrator uses. A larger, smarter orchestrator model with a faster, cheaper executor gives high quality for fewer tokens.": "选择编排器使用的模型。以更强、更聪明的编排器模型搭配更快、更实惠的执行器模型，可在消耗更少 Token 的同时获得高质量输出。",
     "Orchestrator Model": "编排器模型",
-    "Plans the work, makes design decisions, and reviews the result. Pick a top-tier model. You can also pick one per conversation from the Orchestrator row in the model menu.": "负责规划任务、做出设计决策并审查最终结果，建议选择顶尖模型。您也可以在模型菜单的 Orchestrator 行中为单次对话单独指定。",
+    "Plans the work, makes design decisions, and reviews the result. Pick a top-tier model. You can also pick one per conversation from the Orchestrator row in the model menu.": "负责规划任务、做出设计决策并审查最终结果，建议选择顶尖模型。您也可以在模型菜单的编排器行中为单次对话单独指定。",
     "Executor Model": "执行器模型",
     "Carries out the plan: searches, edits, builds, and tests. Pick a faster, cheaper model.": "负责执行计划：检索、编辑、构建与测试，建议选择速度更快、成本更低的模型。",
     "Offloads routine steps to a faster executor. Same quality, fewer tokens used.": "将常规步骤分流至更快的执行器模型，质量不减，Token 消耗更低。",
-    "The Orchestrator's own planner": "Orchestrator 自带规划器",
+    "The Orchestrator's own planner": "编排器自带规划器",
     "Thinking effort": "思考深度",
     "Controls how much time and quota the model spends reasoning before responding. Higher effort improves accuracy on hard problems, at the cost of slower responses and higher quota use.": "控制模型在回复前用于深度推理的时间与配额。提高思考深度有助于攻克难题，但也会相应增加响应耗时与配额消耗。",
     "ELMO Composite": "ELMO 复合语音",
@@ -4890,8 +4890,8 @@ electron_1.contextBridge.exposeInMainWorld('wizardAPI', wizardAPI);
     "Search identities": "搜索身份",
     "No matching identities": "没有匹配的身份",
     "Default (Gemini Pro)": "默认（Gemini Pro）",
-    "Default uses server-managed routing and Orchestrator quota. Custom pins specific models for orchestration and execution.": "“默认”使用服务端托管路由与 Orchestrator 配额；“自定义”可为编排与执行固定指定具体模型。",
-    "Orchestrator model selection": "Orchestrator 模型选择",
+    "Default uses server-managed routing and Orchestrator quota. Custom pins specific models for orchestration and execution.": "“默认”使用服务端托管路由与编排器配额；“自定义”可为编排与执行固定指定具体模型。",
+    "Orchestrator model selection": "编排器模型选择",
     "Get Anything Done with": "轻松搞定一切，尽在",
     "Let's tailor the experience for you. What best describes your work?": "让我们为你量身定制体验。以下哪项最符合你的工作？",
     "Plugins are packaged collections of skills and MCPs to help the Agent": "插件是技能与 MCP 的打包集合，可帮助智能体",
@@ -8378,6 +8378,19 @@ electron_1.contextBridge.exposeInMainWorld('wizardAPI', wizardAPI);
 
     if (/^More options for (.+)$/.test(trimmed)) {
       const fixed = trimmed.replace(/^More options for (.+)$/, '$1 的更多选项');
+      cacheSet(trimmed, fixed);
+      return replaceTrimmed(text, trimmed, fixed);
+    }
+
+    // 模型菜单与输入框模式按钮的组合串「Orchestrator · <模型名> <思考档位>」。
+    // 这类串整体精确匹配不到词条，档位词不会被替换；此处只把角色名与档位词换成中文，模型名原样保留。
+    if (/^(?:Orchestrator|编排器)\s*(?:[·・|]\s*|\s+)(?=[A-Z0-9])/.test(trimmed)) {
+      let fixed = trimmed.replace(/^(?:Orchestrator|编排器)(\s*(?:[·・|]\s*|\s+))/, '编排器$1');
+      fixed = fixed
+        .replace(/\s+Extra\s+High$/i, ' 极高')
+        .replace(/\s+High$/i, ' 高')
+        .replace(/\s+Medium$/i, ' 中')
+        .replace(/\s+Low$/i, ' 低');
       cacheSet(trimmed, fixed);
       return replaceTrimmed(text, trimmed, fixed);
     }

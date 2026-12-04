@@ -27,13 +27,17 @@ function check(desc, actual, expected) {
 
 console.log('--- 1. Orchestrator 模式名保留与 Extra High (杜绝"极高高") 修复 ---');
 check('Orchestrator 模式名保持英文原生', translateString('Orchestrator'), 'Orchestrator');
-check('Orchestrator Settings 使用原生模式名', translateString('Orchestrator Settings'), 'Orchestrator 设置');
+check('Orchestrator Settings 与编排器模型保持一致 (Issue #126)', translateString('Orchestrator Settings'), '编排器设置');
 check('Orchestrator Model 与执行器模型配对译为编排器模型 (Issue #126)', translateString('Orchestrator Model'), '编排器模型');
-check("The Orchestrator's own planner 使用原生模式名", translateString("The Orchestrator's own planner"), 'Orchestrator 自带规划器');
+check("The Orchestrator's own planner 使用中文编排器", translateString("The Orchestrator's own planner"), '编排器自带规划器');
 check('Extra High 精确输出 极高（不拼出极高高）', translateString('Extra High'), '极高');
 check('Extra high 小写输出 极高（不拼出极高高）', translateString('Extra high'), '极高');
 check('Extra High · 1M 上下文窗口组合正常', translateString('Extra High · 1M context'), '极高 · 1M context');
 check('Gemini 4 Neon Extra High 整体模型名保持原生', translateString('Gemini 4 Neon Extra High'), 'Gemini 4 Neon Extra High');
+check('Gemini 4 Neon High 整体模型名保持原生', translateString('Gemini 4 Neon High'), 'Gemini 4 Neon High');
+check('编排器组合串 High 译为中文档位', translateString('Orchestrator Gemini 4 Neon High'), '编排器 Gemini 4 Neon 高');
+check('编排器组合串 · Medium 译为中文档位', translateString('Orchestrator · Gemini 4 Neon Medium'), '编排器 · Gemini 4 Neon 中');
+check('编排器组合串 Extra High 译为极高', translateString('Orchestrator Gemini 4 Neon Extra High'), '编排器 Gemini 4 Neon 极高');
 
 console.log('\n--- 2. Issue #68 终端高危命令/沙箱跨区拦截与运行时权限弹窗家族 ---');
 const staticCases = [

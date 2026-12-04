@@ -200,8 +200,8 @@ const staticChecks = [
   ['Search by name or username', '按名称或用户名搜索'],
   ['No matching identities', '没有匹配的身份'],
   ['Default (Gemini Pro)', '默认（Gemini Pro）'],
-  ['Default uses server-managed routing and Orchestrator quota. Custom pins specific models for orchestration and execution.', '“默认”使用服务端托管路由与 Orchestrator 配额；“自定义”可为编排与执行固定指定具体模型。'],
-  ['Orchestrator model selection', 'Orchestrator 模型选择'],
+  ['Default uses server-managed routing and Orchestrator quota. Custom pins specific models for orchestration and execution.', '“默认”使用服务端托管路由与编排器配额；“自定义”可为编排与执行固定指定具体模型。'],
+  ['Orchestrator model selection', '编排器模型选择'],
   // Onboarding 引导、授权码与 WIF SSO
   ['Get Anything Done with', '轻松搞定一切，尽在'],
   ["Let's tailor the experience for you. What best describes your work?", '让我们为你量身定制体验。以下哪项最符合你的工作？'],
